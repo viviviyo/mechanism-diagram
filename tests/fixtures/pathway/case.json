@@ -1,0 +1,28 @@
+{
+  "case_id": "diag-pathway",
+  "workorder": "biological_mechanism_pathway",
+  "output_contract": ["diagram", "nodes", "edges", "layout", "render", "validation", "sources", "changes", "uncertainty"],
+  "paper": "paper.md",
+  "diagram": {
+    "title": "EGFR–PI3K–PTEN 通路",
+    "kind": "pathway",
+    "nodes": [
+      {"id": "egfr", "label": "EGFR", "group": "胞膜", "color": 0},
+      {"id": "pi3k", "label": "PI3K", "group": "胞内", "color": 1},
+      {"id": "pten", "label": "PTEN", "group": "胞内", "color": 1},
+      {"id": "akt", "label": "AKT", "group": "胞内", "color": 2},
+      {"id": "arrest", "label": "周期阻滞", "group": "细胞核", "kind": "note", "color": 3}
+    ],
+    "edges": [
+      {"from": "egfr", "to": "pi3k", "label": "激活", "style": "arrow",
+       "evidence": {"line": 3, "quote": "EGFR 激活 PI3K"}},
+      {"from": "pi3k", "to": "akt", "label": "激活", "style": "arrow",
+       "evidence": {"line": 3, "quote": "PI3K 激活 AKT"}},
+      {"from": "pten", "to": "pi3k", "label": "抑制", "style": "inhibit",
+       "evidence": {"line": 4, "quote": "PTEN 抑制 PI3K"}},
+      {"from": "akt", "to": "arrest", "label": "导致", "style": "arrow",
+       "evidence": {"line": 5, "quote": "AKT 导致周期阻滞"}}
+    ],
+    "notes": ["箭头示原文所述关系；红色 T 形为抑制，虚线为传递/间接；未标注者不作推断。"]
+  }
+}
